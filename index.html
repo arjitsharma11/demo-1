@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Shiv Book Depot | Online Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ed1c24; --dark: #232f3e; --gray: #f6f6f6; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+        body { background: var(--gray); }
+
+        /* Navigation Bar (Page 1 Feel) */
+        nav { background: var(--dark); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-weight: bold; font-size: 20px; color: var(--primary); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: white; text-decoration: none; font-size: 14px; }
+
+        /* Search Bar (Functional) */
+        .search-container { background: white; padding: 20px; text-align: center; border-bottom: 2px solid #ddd; }
+        #searchInput { width: 70%; padding: 12px; border: 1px solid #ccc; border-radius: 5px 0 0 5px; outline: none; }
+        .search-btn { padding: 12px 25px; background: var(--primary); color: white; border: none; border-radius: 0 5px 5px 0; cursor: pointer; }
+
+        /* Banner (Page 2 Feel) */
+        .banner { height: 300px; background: linear-gradient(45deg, #ed1c24, #b21f1f); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .banner h1 { font-size: 35px; }
+
+        /* Product Section */
+        .main-container { padding: 40px 5%; }
+        .section-title { margin-bottom: 20px; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 5px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        
+        .book-card { background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.3s; }
+        .book-card:hover { transform: scale(1.03); }
+        .book-card img { width: 100%; height: 220px; object-fit: contain; margin-bottom: 10px; }
+        .book-card h3 { font-size: 15px; height: 40px; overflow: hidden; margin-bottom: 10px; color: #333; }
+        .price { color: #b12704; font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+
+        /* Buttons */
+        .wa-btn { background: #25D366; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        /* Footer (Page 3 Feel) */
+        .footer-info { background: #fff; padding: 40px 5%; margin-top: 50px; border-top: 1px solid #ddd; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        footer { background: var(--dark); color: white; text-align: center; padding: 20px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SHREE SHIV BOOKS</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#books">Categories</a></li>
+            <li><a href="#about">About Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search for Books, Authors, NCERT...">
+        <button class="search-btn" onclick="searchFunction()">Search</button>
+    </div>
+
+    <section class="banner">
+        <h1>Bestseller Mathematics Collection</h1>
+        <p>Get up to 20% Off on RD Sharma & NCERT Sets</p>
+    </section>
+
+    <div class="main-container" id="books">
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="grid" id="bookGrid">
+            
+            <div class="book-card" data-name="RD Sharma Class 11 Maths">
+                <img src="https://m.media-amazon.com/images/I/91M8lXvHqHL.jpg" alt="RD 11">
+                <h3>RD Sharma Mathematics - Class 11</h3>
+                <p class="price">₹650</p>
+                <button class="wa-btn" onclick="order('RD 11')">Buy on WhatsApp</button>
+            </div>
+
+            <div class="book-card" data-name="RD Sharma Class 10 Maths">
+                <img src="https://m.media-amazon.com/images/I/81Mue7mR1pL.jpg" alt="RD 10">
+                <h3>RD Sharma Mathematics - Class 10</h3>
+                <p class="price">₹595</p>
+                <button class="wa-btn" onclick="order('RD 10')">Buy on WhatsApp</button>
+            </div>
+
+            <div class="book-card" data-name="NCERT Maths Class 8">
+                <img src="https://m.media-amazon.com/images/I/81p-76vH+VL.jpg" alt="NCERT 8">
+                <h3>NCERT Mathematics - Class 8</h3>
+                <p class="price">₹65</p>
+                <button class="wa-btn" onclick="order('NCERT 8')">Buy on WhatsApp</button>
+            </div>
+
+            <div class="book-card" data-name="NCERT Maths Class 6">
+                <img src="https://m.media-amazon.com/images/I/71RNo5p-52L.jpg" alt="NCERT 6">
+                <h3>NCERT Mathematics - Class 6</h3>
+                <p class="price">₹60</p>
+                <button class="wa-btn" onclick="order('NCERT 6')">Buy on WhatsApp</button>
+            </div>
+
+        </div>
+    </div>
+
+    <section class="footer-info" id="about">
+        <div>
+            <h3>📍 Our Location</h3>
+            <p>Sheoran Residency, Avantika, Ghaziabad</p>
+            <p>Visit us for the best discounts on school books.</p>
+        </div>
+        <div>
+            <h3>⭐ Why Bookswagon Style?</h3>
+            <p>Fast delivery, original prints, and direct WhatsApp support for every student.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Shree Shiv Book Depot | Designed by Arjit Sharma (KDB Topper)</p>
+    </footer>
+
+    <script>
+        // WORKING SEARCH BAR LOGIC
+        function searchFunction() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('book-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let name = cards[i].getAttribute('data-name').toLowerCase();
+                if (name.includes(input)) {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        function order(book) {
+            const phone = "919311208059";
+            const msg = `Namaste! I want to order ${book} from your website.`;
+            window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`);
+        }
+    </script>
+</body>
+</html>
